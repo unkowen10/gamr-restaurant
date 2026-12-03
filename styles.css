@@ -186,7 +186,8 @@ footer .ar{font-family:var(--disp);font-size:1.5rem;color:rgba(232,176,75,.55)}
   .ing{position:static;width:74px;height:74px;object-fit:contain;transform:none!important;opacity:1!important;
     -webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent 96%);mask-image:radial-gradient(closest-side,#000 60%,transparent 96%)}
   .pot{width:52vw;margin:0 auto}
-  .dish-caption,.ing-caption{margin-top:.8rem;min-height:0}
+  .dish-caption,.ing-caption{margin-top:.8rem;min-height:0;width:100%}
+  .cap{max-width:22ch;margin:0 auto}
   .d-head{flex-direction:column;align-items:flex-start;gap:0}
   .dots{display:none}
   .d-head b{margin-top:.15rem}
@@ -223,7 +224,7 @@ footer .ar{font-family:var(--disp);font-size:1.5rem;color:rgba(232,176,75,.55)}
 @keyframes ping{75%,100%{opacity:0;transform:scale(2.6)}}
 .tagline .acc{font-style:normal;color:var(--gold);text-shadow:0 2px 22px rgba(255,107,44,.35)}
 
-.band{position:relative;z-index:0;overflow:hidden;padding:1.05rem 0;border-block:1px solid rgba(245,233,218,.07);
+.band{position:relative;z-index:0;overflow:hidden;margin:6vh 0;padding:1.05rem 0;border-block:1px solid rgba(245,233,218,.07);
   background:linear-gradient(90deg,rgba(255,107,44,.07),transparent 38%,transparent 62%,rgba(255,107,44,.07))}
 .band-track{display:flex;direction:ltr;align-items:center;gap:1.7rem;width:max-content;animation:band 38s linear infinite}
 .band.rev .band-track{animation-direction:reverse;animation-duration:46s}
