@@ -10,7 +10,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;line-height:1.7}
+body{max-width:100%;background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;line-height:1.7}
 ::selection{background:var(--ember);color:#fff}
 a{color:inherit;text-decoration:none}
 svg{display:block}
@@ -21,7 +21,7 @@ svg{display:block}
 
 /* ---------- nav ---------- */
 #nav{position:fixed;top:0;right:0;left:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-  padding:1.1rem 4vw;transition:background .4s,backdrop-filter .4s,padding .4s}
+  gap:.6rem;padding:1.1rem 4vw;transition:background .4s,backdrop-filter .4s,padding .4s}
 #nav.solid{background:rgba(13,10,8,.82);backdrop-filter:blur(14px);padding:.6rem 4vw;border-bottom:1px solid rgba(232,176,75,.15)}
 .brand{font-family:var(--disp);font-weight:700;font-size:1.9rem;color:var(--gold);line-height:1;display:flex;align-items:baseline;gap:.5rem}
 .brand span{font-family:var(--lat);font-size:.7rem;letter-spacing:.35em;color:var(--ink-dim)}
@@ -41,7 +41,7 @@ svg{display:block}
 .d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}
 
 /* ---------- hero ---------- */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw}
+.hero{min-height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw}
 .hero-glow{position:absolute;bottom:-20vh;left:50%;transform:translateX(-50%);width:120vmin;height:60vmin;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(255,107,44,.28),rgba(255,107,44,.07) 55%,transparent 75%);
   animation:breathe 5s ease-in-out infinite}
@@ -49,7 +49,7 @@ svg{display:block}
 .hero h1{font-family:var(--disp);font-size:clamp(5rem,19vw,13rem);line-height:1.25;color:var(--ink);padding-bottom:.06em;
   text-shadow:0 0 60px rgba(255,107,44,.35),0 0 140px rgba(255,107,44,.15)}
 .hero .latin{font-family:var(--lat);letter-spacing:.55em;font-size:clamp(.7rem,2vw,1rem);color:var(--gold);margin:1.6rem 0 1.6rem}
-.hero .tag{font-size:clamp(1.05rem,2.6vw,1.5rem);color:var(--ink-dim);max-width:34ch}
+.hero .tag{font-size:clamp(1.05rem,2.6vw,1.5rem);color:var(--ink-dim);max-width:min(34ch,86vw);margin-inline:auto}
 .hero .kicker{margin-bottom:1.6rem}
 .scroll-cue{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;
   color:var(--ink-dim);font-size:.8rem;letter-spacing:.2em}
@@ -58,7 +58,7 @@ svg{display:block}
 @keyframes drip{to{top:110%}}
 
 /* ---------- pinned scenes ---------- */
-.pin-wrap{height:calc(var(--span,3)*100vh)}
+.pin-wrap{height:calc(var(--span,3)*100vh);overflow-x:clip}
 .pin-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pin-stage.dark{background:radial-gradient(120vmin 80vmin at 50% 60%,#181009,var(--bg) 70%)}
 .stage-cap{position:absolute;top:0;right:0;left:0;text-align:center;padding:7vh 8vw 6vh;opacity:0;transform:translateY(24px);
@@ -148,6 +148,9 @@ svg{display:block}
 
 /* ---------- responsive ---------- */
 @media (max-width:760px){
+  #nav{padding:1rem 4vw}
+  .brand{font-size:1.5rem}
+  #nav .cta{font-size:.85rem;padding:.3rem .9rem}
   #nav nav a:not(.cta){display:none}
   .stage-cap{top:8vh}
   .tagine{width:64vmin;margin-top:26vh}
