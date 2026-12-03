@@ -42,44 +42,61 @@
   <div class="pin-stage" id="dishStage">
     <div class="stage-cap cap0"><h2>الطواجن عندنا ليها طقوس</h2><p>الغطا بيتقفل على النار ساعتين… ومايتفتحش غير قدامك.</p></div>
     <div class="stage-cap cap1"><h2>بخار، ريحة، ونار لسه شغالة</h2><p>أول ما الغطا يترفع، الرحلة تبدأ.</p></div>
-    <svg class="tagine" viewBox="0 0 600 520" role="img" aria-label="طاجن بيترفع عنه الغطا">
+    <svg class="tagine" viewBox="0 0 600 560" role="img" aria-label="طاجن بيترفع عنه الغطا">
       <defs>
         <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#ffb35c" stop-opacity=".95"/>
           <stop offset="55%" stop-color="#ff6b2c" stop-opacity=".45"/>
           <stop offset="100%" stop-color="#ff6b2c" stop-opacity="0"/>
         </radialGradient>
+        <radialGradient id="innerGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd9a0" stop-opacity=".95"/>
+          <stop offset="60%" stop-color="#ff8a3d" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#ff6b2c" stop-opacity="0"/>
+        </radialGradient>
         <linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#c96f3f"/><stop offset="60%" stop-color="#a04a26"/><stop offset="100%" stop-color="#7c3418"/>
         </linearGradient>
         <linearGradient id="potG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8a3d1f"/><stop offset="100%" stop-color="#5c2612"/>
+          <stop offset="0%" stop-color="#8a3d1f"/><stop offset="100%" stop-color="#4d1f0e"/>
         </linearGradient>
-        <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+        <clipPath id="rimClip"><ellipse cx="300" cy="372" rx="152" ry="26"/></clipPath>
       </defs>
-      <ellipse class="glow" cx="300" cy="430" rx="260" ry="90" fill="url(#fireGlow)"/>
+      <ellipse class="glow" cx="300" cy="450" rx="270" ry="96" fill="url(#fireGlow)"/>
+
+      <!-- الغطا -->
       <g class="lid">
-        <path d="M300 60 C 210 140 168 240 160 330 L 440 330 C 432 240 390 140 300 60 Z" fill="url(#lidG)"/>
-        <circle cx="300" cy="66" r="16" fill="#e8b04b"/>
-        <path d="M300 60 C 250 130 220 220 214 330 L 160 330 C 168 240 210 140 300 60 Z" fill="#ffffff" opacity=".07"/>
-        <path d="M172 300 L 428 300" stroke="#e8b04b" stroke-width="5" opacity=".55"/>
+        <path d="M300 96 C 214 176 172 276 164 366 L 436 366 C 428 276 386 176 300 96 Z" fill="url(#lidG)"/>
+        <path d="M300 96 C 250 166 220 256 214 366 L 164 366 C 172 276 214 176 300 96 Z" fill="#ffffff" opacity=".08"/>
+        <path d="M176 336 L 424 336" stroke="#e8b04b" stroke-width="5" opacity=".5"/>
+        <circle cx="300" cy="96" r="15" fill="#e8b04b"/>
       </g>
-      <g class="food">
-        <ellipse cx="300" cy="372" rx="128" ry="30" fill="#3f1d0e"/>
-        <circle cx="252" cy="360" r="17" fill="#d94f2b"/><circle cx="300" cy="352" r="20" fill="#e0642f"/>
-        <circle cx="348" cy="362" r="15" fill="#b83a1d"/>
-        <path d="M236 352 q10 -18 26 -8" stroke="#7fae4c" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <path d="M330 348 q14 -16 28 -4" stroke="#8fbf5a" stroke-width="6" fill="none" stroke-linecap="round"/>
-      </g>
+
+      <!-- البخار -->
       <g class="steam" filter="url(#soft)" stroke="#f5e9da" fill="none" stroke-linecap="round">
-        <path class="st s1" d="M250 300 q -18 -40 6 -70 q 20 -26 4 -60" stroke-width="10"/>
-        <path class="st s2" d="M305 290 q 20 -46 -8 -78 q -18 -24 2 -58" stroke-width="12"/>
-        <path class="st s3" d="M356 302 q 16 -34 -4 -62 q -16 -24 0 -52" stroke-width="9"/>
+        <path class="st s1" d="M248 340 q -18 -40 6 -70 q 20 -26 4 -58" stroke-width="10"/>
+        <path class="st s2" d="M304 330 q 20 -46 -8 -78 q -18 -24 2 -56" stroke-width="12"/>
+        <path class="st s3" d="M356 342 q 16 -34 -4 -62 q -16 -24 0 -50" stroke-width="9"/>
       </g>
+
+      <!-- الطاجن -->
       <g class="pot">
-        <path d="M140 340 L 460 340 C 456 420 400 470 300 470 C 200 470 144 420 140 340 Z" fill="url(#potG)"/>
-        <path d="M140 340 L 460 340 L 452 366 L 148 366 Z" fill="#e8b04b" opacity=".35"/>
-        <ellipse cx="300" cy="340" rx="160" ry="18" fill="#2c130a"/>
+        <path d="M132 372 L 468 372 C 462 452 402 500 300 500 C 198 500 138 452 132 372 Z" fill="url(#potG)"/>
+        <path d="M132 372 L 468 372 L 460 396 L 140 396 Z" fill="#e8b04b" opacity=".28"/>
+        <ellipse cx="300" cy="372" rx="168" ry="30" fill="#2c130a"/>
+        <ellipse class="inner-glow" cx="300" cy="374" rx="150" ry="26" fill="url(#innerGlow)" opacity="0"/>
+        <g class="food" clip-path="url(#rimClip)">
+          <ellipse cx="300" cy="392" rx="150" ry="30" fill="#6b2f14"/>
+          <ellipse cx="300" cy="386" rx="120" ry="22" fill="#d9a24a"/>
+          <circle cx="240" cy="378" r="20" fill="#8f3b1e"/><circle cx="300" cy="370" r="24" fill="#a8481f"/>
+          <circle cx="358" cy="380" r="18" fill="#7d3419"/>
+          <path d="M214 372 q14 -16 34 -6" stroke="#7fae4c" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M330 362 q16 -14 32 -2" stroke="#8fbf5a" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <circle cx="268" cy="392" r="4" fill="#f2d24b"/><circle cx="330" cy="394" r="4" fill="#f2d24b"/>
+          <circle cx="300" cy="400" r="3.5" fill="#c0392b"/><circle cx="252" cy="400" r="3" fill="#c0392b"/>
+        </g>
+        <ellipse cx="300" cy="372" rx="168" ry="30" fill="none" stroke="#c96f3f" stroke-width="4" opacity=".7"/>
       </g>
     </svg>
     <p class="hint">كمل سكرول… الغطا بيرفع لوحده</p>
