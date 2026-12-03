@@ -12,7 +12,7 @@
   --lat:"AlanSans","Optima","Palatino Linotype",Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
 body{max-width:100%;background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;line-height:1.7}
