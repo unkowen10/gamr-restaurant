@@ -12,7 +12,7 @@
   --lat:"AlanSans","Optima","Palatino Linotype",Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
 body{max-width:100%;background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;line-height:1.7}
@@ -63,7 +63,7 @@ svg{display:block}
 @keyframes drip{to{top:110%}}
 
 /* ---------- pinned scenes ---------- */
-.pin-wrap{height:calc(var(--span,3)*100vh);overflow-x:clip}
+.pin-wrap{height:calc(var(--span,3)*100vh);overflow:clip}
 .pin-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pin-stage.dark{background:radial-gradient(120vmin 80vmin at 50% 60%,#181009,var(--bg) 70%)}
 .stage-cap{position:absolute;top:0;right:0;left:0;text-align:center;padding:7vh 8vw 6vh;opacity:0;transform:translateY(24px);
