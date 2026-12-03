@@ -188,9 +188,11 @@ footer .ar{font-family:var(--disp);font-size:1.5rem;color:rgba(232,176,75,.55)}
   .d-head{flex-direction:column;align-items:flex-start;gap:0}
   .dots{display:none}
   .d-head b{margin-top:.15rem}
-  .dish{padding:1.5rem 0}
+  .dish{padding:1.8rem 0}
   .dish p{font-size:.95rem;line-height:2.1;margin-top:.75rem}
-  .dish em{margin-top:1rem}
+  .dish em{margin-top:1.15rem}
+  .wordmark{font-size:clamp(4rem,17vw,6rem)}
+  .tagline{margin-top:1.6rem;max-width:30ch;font-size:.95rem}
   .panel{height:88svh}
   .panel-txt{padding:0 6vw 9vh}
   .menu{padding:10vh 6vw}
