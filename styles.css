@@ -2,7 +2,9 @@
 :root{
   --bg:#0d0a08; --bg2:#14100c; --ink:#f5e9da; --ink-dim:#c9b8a3;
   --ember:#ff6b2c; --gold:#e8b04b; --red:#c0392b; --green:#8fbf5a;
-  --disp:"Amiri",serif; --body:"Tajawal",sans-serif; --lat:"Marcellus",serif;
+  --disp:"Noto Naskh Arabic","Traditional Arabic","Al Bayan","Geeza Pro",Georgia,serif;
+  --body:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic","Geeza Pro",Arial,sans-serif;
+  --lat:"Optima","Palatino Linotype",Palatino,Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
