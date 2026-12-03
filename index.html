@@ -1,170 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جَمر | GAMR — مطبخ مصري على النار</title>
-<meta name="description" content="جمر — تجربة مطعم مصري سينمائية بالسكرول. نار هادية وطعم بيفتكر.">
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='10' fill='%23ff6b2c'/><circle cx='16' cy='18' r='5' fill='%23ffd27a'/></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جَمر — مطبخ مصري على النار</title>
+<meta name="description" content="جَمر: مطبخ مصري على النار. طواجن بتتنفس، مكونات بتطير، وحكاية من النار للأرض للإيد.">
+<link rel="preload" href="fonts/KOMission-Black.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
-
 <canvas id="embers" aria-hidden="true"></canvas>
 <div id="scrollbar" aria-hidden="true"><i></i></div>
 
 <header id="nav">
-  <a class="brand" href="#hero">جَمر<span>GAMR</span></a>
+  <a class="brand" href="#hero"><span class="ar">جَمر</span><span class="lat">GAMR</span></a>
   <nav>
     <a href="#dish">الطبق</a>
-    <a href="#ingredients">المكوّنات</a>
+    <a href="#ingredients">المكونات</a>
     <a href="#story">الحكاية</a>
     <a href="#menu">القائمة</a>
-    <a href="#visit" class="cta">احجز ترابيزة</a>
+    <a class="cta" href="#visit">احجز طاولة</a>
   </nav>
 </header>
 
-<!-- المشهد ١: الافتتاحية -->
-<section class="scene hero" id="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <p class="kicker reveal">مطبخ مصري على النار · القاهرة</p>
-  <h1 class="reveal d1">جَمر</h1>
-  <p class="latin reveal d2">GAMR · EMBER &amp; SMOKE</p>
-  <p class="tag reveal d3">نار هادية… وطعم بيفتكر.<br>كل طبق عندنا بيتولّد من الجمر، مش من الميكرويف.</p>
-  <a class="scroll-cue" href="#dish" aria-label="انزل تحت"><span>اسكرول</span><i></i></a>
+<!-- ١ — الواجهة -->
+<section id="hero" class="hero scene">
+  <div class="hero-media">
+    <img class="hero-dish" src="img/hero-dish.webp" alt="طاجن طيني على الجمر" fetchpriority="high">
+    <div class="hero-glow" aria-hidden="true"></div>
+  </div>
+  <div class="hero-copy">
+    <p class="kicker lat">CAIRO &middot; FIRE KITCHEN</p>
+    <h1 class="wordmark">جَمر</h1>
+    <p class="tagline">مطبخ مصري على النار. الطاجن بيتفتح، البخار بيطلع،<br>والأكل بيتحكي قبل ما يتّاكل.</p>
+    <a class="scroll-hint" href="#dish" aria-label="انزل للطبق">
+      <svg width="14" height="34" viewBox="0 0 14 34" fill="none" aria-hidden="true"><path d="M7 1v28M1.5 23.5 7 29.5l5.5-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="lat">SCROLL</span>
+    </a>
+  </div>
 </section>
 
-<!-- المشهد ٢: الطبق — الغطا بيترفع -->
-<section class="scene pin-wrap" id="dish" style="--span:3">
+<!-- ٢ — الطاجن (مشهد مثبّت) -->
+<section id="dish" class="scene pin-wrap" style="--span:3">
   <div class="pin-stage" id="dishStage">
-    <div class="stage-cap cap0"><h2>الطواجن عندنا ليها طقوس</h2><p>الغطا بيتقفل على النار ساعتين… ومايتفتحش غير قدامك.</p></div>
-    <div class="stage-cap cap1"><h2>بخار، ريحة، ونار لسه شغالة</h2><p>أول ما الغطا يترفع، الرحلة تبدأ.</p></div>
-    <svg class="tagine" viewBox="0 0 600 560" role="img" aria-label="طاجن بيترفع عنه الغطا">
-      <defs>
-        <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffb35c" stop-opacity=".95"/>
-          <stop offset="55%" stop-color="#ff6b2c" stop-opacity=".45"/>
-          <stop offset="100%" stop-color="#ff6b2c" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="innerGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffd9a0" stop-opacity=".95"/>
-          <stop offset="60%" stop-color="#ff8a3d" stop-opacity=".5"/>
-          <stop offset="100%" stop-color="#ff6b2c" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c96f3f"/><stop offset="60%" stop-color="#a04a26"/><stop offset="100%" stop-color="#7c3418"/>
-        </linearGradient>
-        <linearGradient id="potG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8a3d1f"/><stop offset="100%" stop-color="#4d1f0e"/>
-        </linearGradient>
-        <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
-        <clipPath id="rimClip"><ellipse cx="300" cy="372" rx="152" ry="26"/></clipPath>
-      </defs>
-      <ellipse class="glow" cx="300" cy="450" rx="270" ry="96" fill="url(#fireGlow)"/>
-
-      <!-- الغطا -->
-      <g class="lid">
-        <path d="M300 96 C 214 176 172 276 164 366 L 436 366 C 428 276 386 176 300 96 Z" fill="url(#lidG)"/>
-        <path d="M300 96 C 250 166 220 256 214 366 L 164 366 C 172 276 214 176 300 96 Z" fill="#ffffff" opacity=".08"/>
-        <path d="M176 336 L 424 336" stroke="#e8b04b" stroke-width="5" opacity=".5"/>
-        <circle cx="300" cy="96" r="15" fill="#e8b04b"/>
-      </g>
-
-      <!-- البخار -->
-      <g class="steam" filter="url(#soft)" stroke="#f5e9da" fill="none" stroke-linecap="round">
-        <path class="st s1" d="M248 340 q -18 -40 6 -70 q 20 -26 4 -58" stroke-width="10"/>
-        <path class="st s2" d="M304 330 q 20 -46 -8 -78 q -18 -24 2 -56" stroke-width="12"/>
-        <path class="st s3" d="M356 342 q 16 -34 -4 -62 q -16 -24 0 -50" stroke-width="9"/>
-      </g>
-
-      <!-- الطاجن -->
-      <g class="pot">
-        <path d="M132 372 L 468 372 C 462 452 402 500 300 500 C 198 500 138 452 132 372 Z" fill="url(#potG)"/>
-        <path d="M132 372 L 468 372 L 460 396 L 140 396 Z" fill="#e8b04b" opacity=".28"/>
-        <ellipse cx="300" cy="372" rx="168" ry="30" fill="#2c130a"/>
-        <ellipse class="inner-glow" cx="300" cy="374" rx="150" ry="26" fill="url(#innerGlow)" opacity="0"/>
-        <g class="food" clip-path="url(#rimClip)">
-          <ellipse cx="300" cy="392" rx="150" ry="30" fill="#6b2f14"/>
-          <ellipse cx="300" cy="386" rx="120" ry="22" fill="#d9a24a"/>
-          <circle cx="240" cy="378" r="20" fill="#8f3b1e"/><circle cx="300" cy="370" r="24" fill="#a8481f"/>
-          <circle cx="358" cy="380" r="18" fill="#7d3419"/>
-          <path d="M214 372 q14 -16 34 -6" stroke="#7fae4c" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <path d="M330 362 q16 -14 32 -2" stroke="#8fbf5a" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <circle cx="268" cy="392" r="4" fill="#f2d24b"/><circle cx="330" cy="394" r="4" fill="#f2d24b"/>
-          <circle cx="300" cy="400" r="3.5" fill="#c0392b"/><circle cx="252" cy="400" r="3" fill="#c0392b"/>
-        </g>
-        <ellipse cx="300" cy="372" rx="168" ry="30" fill="none" stroke="#c96f3f" stroke-width="4" opacity=".7"/>
-      </g>
-    </svg>
-    <p class="hint">كمل سكرول… الغطا بيرفع لوحده</p>
-  </div>
-</section>
-
-<!-- المشهد ٣: المكوّنات بتتجمع -->
-<section class="scene pin-wrap" id="ingredients" style="--span:4">
-  <div class="pin-stage dark" id="ingStage">
-    <div class="stage-cap cap0"><h2>٨ مكوّنات… ومفيش أسرار</h2><p>كل حاجة طازة من سوق العتبة الصبح.</p></div>
-    <div class="stage-cap cap1"><h2>البهارات بتتدق في البيت</h2><p>كمون، كزبرة، وفلفل أسود — على الحجر، مش من كيس.</p></div>
-    <div class="stage-cap cap2"><h2>وفي الآخر… كلها بتتجمع في طبق واحد</h2><p>ده مش أكل، ده اتفاق قديم بين النار والخضار.</p></div>
-    <div class="orbit">
-      <div class="ing i1" style="--fx:-340px;--fy:-180px;--fr:-140deg"><svg viewBox="0 0 80 80"><circle cx="40" cy="44" r="30" fill="#d94f2b"/><path d="M40 14 q-8 -10 -18 -8 q10 4 12 10 q4 -8 14 -8 q-6 4 -8 6z" fill="#5f8f3e"/><ellipse cx="30" cy="34" rx="9" ry="5" fill="#fff" opacity=".25"/></svg><b>طماطم</b></div>
-      <div class="ing i2" style="--fx:330px;--fy:-200px;--fr:120deg"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="#f2d24b"/><circle cx="40" cy="40" r="20" fill="#f7e289"/><path d="M40 20v40M20 40h40M26 26l28 28M54 26L26 54" stroke="#e3b93a" stroke-width="3"/></svg><b>لمون</b></div>
-      <div class="ing i3" style="--fx:-380px;--fy:60px;--fr:90deg"><svg viewBox="0 0 80 80"><path d="M18 56 Q26 20 62 18 Q66 40 46 52 Q30 62 18 56Z" fill="#c0392b"/><path d="M60 18 q10 -8 14 -4 q-6 2 -8 10z" fill="#5f8f3e"/></svg><b>فلفل حار</b></div>
-      <div class="ing i4" style="--fx:360px;--fy:80px;--fr:-100deg"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="26" fill="none" stroke="#e9dcc3" stroke-width="9"/><circle cx="40" cy="40" r="12" fill="none" stroke="#d9c9a8" stroke-width="6"/></svg><b>بصل</b></div>
-      <div class="ing i5" style="--fx:-240px;--fy:240px;--fr:160deg"><svg viewBox="0 0 80 80"><path d="M40 66 q-4 -30 8 -52 q4 26 -8 52z" fill="#7fae4c"/><path d="M40 66 q-22 -14 -22 -38 q16 12 22 38z" fill="#8fbf5a"/><path d="M40 66 q20 -18 16 -40 q-14 14 -16 40z" fill="#6d9c3f"/></svg><b>كزبرة</b></div>
-      <div class="ing i6" style="--fx:250px;--fy:250px;--fr:-160deg"><svg viewBox="0 0 80 80"><path d="M40 22 q22 8 20 30 q-2 20 -20 22 q-18 -2 -20 -22 q-2 -22 20 -30z" fill="#f1ead8"/><path d="M40 22 v52 M28 32 q-4 22 6 34 M52 32 q4 22 -6 34" stroke="#d8cdb2" stroke-width="3" fill="none"/></svg><b>ثوم</b></div>
-      <div class="ing i7" style="--fx:-120px;--fy:-260px;--fr:200deg"><svg viewBox="0 0 80 80"><path d="M40 12 l7 18 19 2 -14 13 4 19 -16 -10 -16 10 4 -19 -14 -13 19 -2z" fill="#8a5a2b"/></svg><b>بهارات</b></div>
-      <div class="ing i8" style="--fx:120px;--fy:-270px;--fr:-200deg"><svg viewBox="0 0 80 80"><path d="M30 20 q26 6 24 30 q-2 16 -18 18 q-16 -4 -16 -22 q0 -18 10 -26z" fill="#e8b04b"/><path d="M34 26 q14 6 12 22" stroke="#c98f2e" stroke-width="4" fill="none"/></svg><b>سمن بلدي</b></div>
+    <div class="dish-glow" aria-hidden="true"></div>
+    <div class="dish-stack">
+      <img class="dish-open" src="img/tagine-open.webp" alt="طاجن مفتوح فيه الأكل">
+      <img class="dish-lid" src="img/tagine-closed.webp" alt="غطا الطاجن">
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
-    <svg class="pot-mini" viewBox="0 0 240 150" aria-hidden="true">
-      <defs>
-        <radialGradient id="miniFire" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffcf8a"/><stop offset="60%" stop-color="#ff7a34" stop-opacity=".55"/>
-          <stop offset="100%" stop-color="#ff6b2c" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="miniPot" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8a3d1f"/><stop offset="100%" stop-color="#4a1d0d"/>
-        </linearGradient>
-      </defs>
-      <ellipse class="mini-glow" cx="120" cy="70" rx="118" ry="62" fill="url(#miniFire)" opacity="0"/>
-      <path d="M28 62 L212 62 C206 112 172 138 120 138 C68 138 34 112 28 62 Z" fill="url(#miniPot)"/>
-      <ellipse cx="120" cy="62" rx="92" ry="20" fill="#2c130a"/>
-      <ellipse cx="120" cy="62" rx="84" ry="16" fill="#d9a24a"/>
-      <circle cx="92" cy="58" r="9" fill="#a8481f"/><circle cx="124" cy="55" r="10" fill="#8f3b1e"/>
-      <circle cx="154" cy="60" r="8" fill="#7d3419"/>
-      <path d="M74 56 q10 -10 24 -3" stroke="#8fbf5a" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M136 52 q10 -9 22 -1" stroke="#7fae4c" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <ellipse cx="120" cy="62" rx="92" ry="20" fill="none" stroke="#c96f3f" stroke-width="3" opacity=".75"/>
-      <path d="M104 46 q-8 -18 4 -30 q10 -12 2 -26" stroke="#f5e9da" stroke-width="6" fill="none" opacity=".25" stroke-linecap="round"/>
-      <path d="M132 44 q10 -20 -2 -34" stroke="#f5e9da" stroke-width="5" fill="none" opacity=".2" stroke-linecap="round"/>
-    </svg>
-    <p class="hint">المكوّنات بترجع مكانها وانت بتسكرول</p>
+    <div class="dish-caption">
+      <p class="cap" data-at="0">قبل ما تفتح</p>
+      <p class="cap" data-at="1">الغطا بيرتفع</p>
+      <p class="cap" data-at="2">والبخار بيطلع</p>
+    </div>
   </div>
 </section>
 
-<!-- المشهد ٤: الحكاية -->
-<section class="scene story" id="story">
-  <div class="panel p-fire">
-    <div class="layer l1" data-speed="0.25"></div>
-    <div class="layer l2" data-speed="0.5"></div>
-    <div class="txt reveal"><span class="num">٠١</span><h2>النار</h2><p>من الحطب البلدي للفحم، النار عندنا بتتولّع كل يوم الساعة ١٠ الصبح. مفيش زرار، في صنعة.</p></div>
-  </div>
-  <div class="panel p-earth">
-    <div class="layer l1" data-speed="0.3"></div>
-    <div class="layer l2" data-speed="0.55"></div>
-    <div class="txt reveal"><span class="num">٠٢</span><h2>الأرض</h2><p>خضار النهاردة من سوق العتبة، ولحمتنا من جزّار واحد بنثق فيه من ١٥ سنة.</p></div>
-  </div>
-  <div class="panel p-hands">
-    <div class="layer l1" data-speed="0.25"></div>
-    <div class="layer l2" data-speed="0.5"></div>
-    <div class="txt reveal"><span class="num">٠٣</span><h2>الإيد</h2><p>شيفات اتعلموا في بيوت قاهرية قبل أي مدرسة. الإيد اللي بتقلّب الطاجن هي سر الطعم.</p></div>
+<!-- ٣ — المكونات (مشهد مثبّت) -->
+<section id="ingredients" class="scene pin-wrap" style="--span:4">
+  <div class="pin-stage" id="ingStage">
+    <div class="orbit" aria-hidden="true">
+      <img class="ing" data-i="0" src="img/ing-tomato.webp" alt="">
+      <img class="ing" data-i="1" src="img/ing-chili.webp" alt="">
+      <img class="ing" data-i="2" src="img/ing-lemon.webp" alt="">
+      <img class="ing" data-i="3" src="img/ing-spice.webp" alt="">
+      <img class="ing" data-i="4" src="img/ing-coriander.webp" alt="">
+      <img class="ing" data-i="5" src="img/ing-tomato.webp" alt="">
+      <img class="ing" data-i="6" src="img/ing-spice.webp" alt="">
+      <img class="ing" data-i="7" src="img/ing-chili.webp" alt="">
+    </div>
+    <img class="pot" src="img/tagine-open.webp" alt="الطاجن بيستقبل المكونات">
+    <div class="ing-caption">
+      <p class="cap" data-at="0">كل حاجة بتيجي من حتة</p>
+      <p class="cap" data-at="1">بتلف، بتقرب</p>
+      <p class="cap" data-at="2">وتقع في الطاجن</p>
+    </div>
   </div>
 </section>
 
-<!-- المشهد ٥: القائمة بتتبني -->
+<!-- ٤ — الحكاية -->
+<section id="story" class="story scene">
+  <article class="panel">
+    <img src="img/story-fire.webp" alt="جمر متوهج" loading="lazy">
+    <div class="panel-txt"><span class="num lat">01</span><h2>النار</h2><p>كل حاجة بتبدأ بجمرة. بنولّع الفحم قبل الفجر، والقاعدة واحدة: مفيش حاجة بتتسلّق.</p></div>
+  </article>
+  <article class="panel">
+    <img src="img/story-clay.webp" alt="طين محروق" loading="lazy">
+    <div class="panel-txt"><span class="num lat">02</span><h2>الأرض</h2><p>الطاجن طين من الصعيد، بيتصنع بالإيد، وبيتشرب نكهة كل طبخة قبله.</p></div>
+  </article>
+  <article class="panel">
+    <img src="img/story-hand.webp" alt="إيد على الطاجن" loading="lazy">
+    <div class="panel-txt"><span class="num lat">03</span><h2>الإيد</h2><p>ملح، كمون، وشطة بتتحضّر كل يوم. مش مكيال، إيد اتعلمت.</p></div>
+  </article>
+</section>
+
+<!-- ٥ — القائمة -->
 <section class="scene menu" id="menu">
-  <p class="kicker reveal">القائمة</p>
-  <h2 class="menu-title reveal d1">بتتبني قدامك،<br>زي ما بتتبني على النار</h2>
+  <div class="menu-bg" aria-hidden="true"><img src="img/hero-dish.webp" alt=""></div>
+  <p class="kicker">القائمة</p>
+  <h2 class="menu-title">بتتبني قدامك،<br>زي ما بتتبني على النار</h2>
   <div class="flame-line" aria-hidden="true"><i></i></div>
   <ul class="menu-list">
     <li class="dish"><div class="d-head"><h3>طاجن جمر الملكي</h3><span class="dots"></span><b>٢٤٠ ج</b></div><p>Royal Ember Tagine — لحم ضأن متبّل ١٢ ساعة، بصل مكرمل، ولمون مخلل.</p><em>الأكثر طلبًا</em></li>
@@ -177,18 +112,25 @@
   </ul>
 </section>
 
-<!-- المشهد ٦: الختام -->
+<!-- ٦ — الختام -->
 <section class="scene visit" id="visit">
-  <div class="visit-glow" aria-hidden="true"></div>
-  <h2 class="reveal">الجمر لسه ولّاع</h2>
-  <p class="reveal d1">كل يوم من ١٢ الضهر لـ ٢ بالليل · المعادي، كورنيش النيل، القاهرة</p>
-  <a class="book reveal d2" href="#">احجز ترابيزتك</a>
+  <div class="visit-inner">
+    <p class="kicker lat">GAMR &middot; FIRE KITCHEN</p>
+    <h2 class="visit-title">تعالى وانت جعان.<br>هتلاقي الطاجن على النار.</h2>
+    <a class="big-cta" href="#visit">احجز طاولة</a>
+    <p class="visit-note">نموذج تجريبي — الحجز مش متاح فعليًا في النسخة دي.</p>
+    <ul class="visit-meta">
+      <li><span class="lat">HOURS</span> يوميًا ٦ م — ٢ ص</li>
+      <li><span class="lat">WHERE</span> المعادي، القاهرة</li>
+      <li><span class="lat">SEATS</span> ٤٢ كرسي + طرابيزة الشيف</li>
+    </ul>
+  </div>
   <footer>
-    <span class="brand small">جَمر<span>GAMR</span></span>
-    <p>تجربة تصميم تفاعلية · Cinematic scroll experience — HTML/CSS/JS خالص، من غير مكتبات.</p>
+    <span class="ar">جَمر</span>
+    <span class="lat">FICTIONAL BRAND &middot; BUILT WITH CODE, FONTS AND FIRE</span>
   </footer>
 </section>
 
-<script src="main.js"></script>
+<script src="main.js?v=20" defer></script>
 </body>
 </html>

@@ -1,107 +1,118 @@
-/* جَمر — scroll engine + embers */
+/* جَمر — scroll engine */
 (() => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* nav + scrollbar */
-  const nav = document.getElementById('nav');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const pins = [...document.querySelectorAll('.pin-wrap')].map(el => ({
+    el, stage: el.querySelector('.pin-stage'),
+    caps: [...el.querySelectorAll('.cap')],
+    ings: [...el.querySelectorAll('.ing')],
+    id: el.id
+  }));
+  const panels = [...document.querySelectorAll('.panel')];
+  const menu = document.querySelector('.menu');
+  const menuLine = document.querySelector('.flame-line i');
   const bar = document.querySelector('#scrollbar i');
+  const nav = document.querySelector('#nav');
 
-  /* pinned scenes */
-  const pins = [...document.querySelectorAll('.pin-wrap')].map(wrap => ({
-    wrap, stage: wrap.querySelector('.pin-stage'), beats: wrap.querySelectorAll('.stage-cap').length
+  // ingredient start offsets (unit circle) + spin
+  pins.forEach(p => p.ings.forEach((ing, i) => {
+    const a = (i / p.ings.length) * Math.PI * 2 + 0.35;
+    const r = 46 + (i % 3) * 9;
+    ing._x = Math.cos(a) * r; ing._y = Math.sin(a) * r;
+    ing._rot = (i % 2 ? 1 : -1) * (18 + i * 7);
+    ing._d = (i % 4) * 0.05;
   }));
 
-  /* parallax layers */
-  const layers = [...document.querySelectorAll('.panel .layer')].map(el => ({
-    el, panel: el.closest('.panel'), speed: parseFloat(el.dataset.speed || .3)
-  }));
+  let vw = innerWidth, vh = innerHeight;
+  const resize = () => { vw = innerWidth; vh = innerHeight; };
 
-  /* menu flame line */
-  const menu = document.getElementById('menu');
-  const flame = document.querySelector('.flame-line i');
-
-  let ticking = false;
-  function update() {
-    ticking = false;
-    const y = scrollY, vh = innerHeight;
+  function frame() {
+    const y = scrollY;
+    const max = document.documentElement.scrollHeight - vh;
+    bar.style.setProperty('--sp', max > 0 ? clamp(y / max) : 0);
     nav.classList.toggle('solid', y > 40);
-    bar.style.setProperty('--sp', (y / (document.body.scrollHeight - vh)).toFixed(4));
 
     for (const p of pins) {
-      const r = p.wrap.getBoundingClientRect();
-      const span = r.height - vh;
-      const prog = Math.min(1, Math.max(0, -r.top / span));
-      p.stage.style.setProperty('--p', prog.toFixed(4));
-      if (p.beats > 1) p.stage.dataset.beat = Math.min(p.beats - 1, Math.floor(prog * p.beats));
+      const top = p.el.offsetTop;
+      const span = p.el.offsetHeight - vh;
+      const p0 = span > 0 ? clamp((y - top) / span) : (y >= top ? 1 : 0);
+      p.stage.style.setProperty('--p', p0.toFixed(4));
+
+      if (p.caps.length) {
+        const n = p.caps.length;
+        const idx = Math.min(n - 1, Math.floor(p0 * n * 1.02));
+        p.caps.forEach((c, i) => c.classList.toggle('on', i === idx));
+      }
+      if (p.ings.length) {
+        const base = Math.min(vw, 620);
+        for (const ing of p.ings) {
+          const t = clamp((p0 - ing._d) / 0.55);
+          const e = t * t * (3 - 2 * t);
+          const spread = (1 - e) * base * 0.62;
+          const scale = 1.15 - e * 0.92;
+          ing.style.setProperty('--sx', (ing._x / 100 * spread).toFixed(1) + 'px');
+          ing.style.setProperty('--sy', (ing._y / 100 * spread).toFixed(1) + 'px');
+          ing.style.setProperty('--sc', scale.toFixed(3));
+          ing.style.setProperty('--rot', (ing._rot * (1 - e)).toFixed(1) + 'deg');
+          ing.style.setProperty('--so', clamp(1 - Math.max(0, t - 0.72) / 0.28).toFixed(3));
+        }
+      }
     }
 
-    for (const l of layers) {
-      const r = l.panel.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) continue;
-      const off = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5-ish
-      l.el.style.setProperty('--py', (off * l.speed * 220).toFixed(1) + 'px');
+    for (const panel of panels) {
+      const r = panel.getBoundingClientRect();
+      const prog = clamp((vh - r.top) / (vh + r.height));
+      panel.style.setProperty('--py', ((prog - 0.5) * -90).toFixed(1));
     }
 
-    if (menu) {
+    if (menu && menuLine) {
       const r = menu.getBoundingClientRect();
-      const prog = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height * .8)));
-      flame.style.setProperty('--mp', prog.toFixed(3));
+      const prog = clamp((vh * 0.85 - r.top) / (r.height * 0.9));
+      menuLine.style.setProperty('--mp', prog.toFixed(3));
     }
+    requestAnimationFrame(frame);
   }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update);
-  update();
 
-  /* reveals */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .18 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // reveals
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.18 });
+  document.querySelectorAll('.reveal,.dish,.menu-title,.kicker,.visit-inner').forEach(el => io.observe(el));
 
-  /* menu items build themselves */
-  const dishes = document.querySelectorAll('.dish');
-  dishes.forEach((d, i) => d.style.setProperty('--i', i % 4));
-  const io2 = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); }
-  }), { threshold: .35 });
-  dishes.forEach(d => io2.observe(d));
+  // embers
+  const cv = document.querySelector('#embers');
+  const ctx = cv.getContext('2d');
+  let W, H, parts = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = () => (innerWidth < 700 ? 34 : 78);
 
-  /* embers canvas */
-  if (reduced) return;
-  const cv = document.getElementById('embers'), cx = cv.getContext('2d');
-  let W, H, parts = [];
-  const N = matchMedia('(max-width:760px)').matches ? 26 : 48;
-  function size() { W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; }
-  size(); addEventListener('resize', size);
-  function spawn(p = {}) {
-    p.x = Math.random() * W;
-    p.y = H + Math.random() * H * .3;
-    p.r = (Math.random() * 2.2 + .8) * devicePixelRatio;
-    p.vy = (Math.random() * .6 + .25) * devicePixelRatio;
-    p.vx = (Math.random() - .5) * .3 * devicePixelRatio;
-    p.life = Math.random() * .5 + .5;
-    p.hue = Math.random() < .7 ? 24 : 42;
-    return p;
+  function size() {
+    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
   }
-  for (let i = 0; i < N; i++) parts.push(spawn({}));
-  parts.forEach(p => p.y = Math.random() * H);
-  let t = 0;
-  (function loop() {
-    t += .016;
-    cx.clearRect(0, 0, W, H);
-    cx.globalCompositeOperation = 'lighter';
+  function seed() {
+    parts = Array.from({ length: count() }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: (Math.random() * 1.7 + 0.5) * dpr,
+      vy: -(Math.random() * 0.34 + 0.08) * dpr,
+      vx: (Math.random() - 0.5) * 0.22 * dpr,
+      a: Math.random() * 0.6 + 0.25, ph: Math.random() * Math.PI * 2
+    }));
+  }
+  function embers() {
+    ctx.clearRect(0, 0, W, H);
     for (const p of parts) {
-      p.y -= p.vy; p.x += p.vx + Math.sin(t * 2 + p.y * .01) * .3 * devicePixelRatio;
-      p.life -= .0012;
-      if (p.y < -20 || p.life <= 0) spawn(p);
-      const a = Math.max(0, Math.min(1, p.life)) * (.5 + .5 * Math.sin(t * 6 + p.x));
-      cx.beginPath();
-      cx.fillStyle = `hsla(${p.hue},95%,60%,${a * .8})`;
-      cx.shadowColor = `hsla(${p.hue},95%,55%,${a})`;
-      cx.shadowBlur = 12 * devicePixelRatio;
-      cx.arc(p.x, p.y, p.r, 0, 7);
-      cx.fill();
+      p.y += p.vy; p.x += p.vx + Math.sin((p.y + p.ph * 40) / 90) * 0.16 * dpr;
+      if (p.y < -20) { p.y = H + 12; p.x = Math.random() * W; }
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+      g.addColorStop(0, `rgba(255,150,70,${p.a})`);
+      g.addColorStop(0.45, `rgba(255,90,30,${p.a * 0.42})`);
+      g.addColorStop(1, 'rgba(255,60,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 7); ctx.fill();
     }
-    requestAnimationFrame(loop);
-  })();
+    if (!reduce) requestAnimationFrame(embers);
+  }
+
+  addEventListener('resize', () => { resize(); size(); seed(); }, { passive: true });
+  resize(); size(); seed(); embers(); frame();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(frame));
 })();
