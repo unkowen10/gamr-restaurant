@@ -225,7 +225,7 @@ footer .ar{font-family:var(--disp);font-size:1.5rem;color:rgba(232,176,75,.55)}
 
 .band{position:relative;z-index:1;overflow:hidden;padding:1.05rem 0;border-block:1px solid rgba(245,233,218,.07);
   background:linear-gradient(90deg,rgba(255,107,44,.07),transparent 38%,transparent 62%,rgba(255,107,44,.07))}
-.band-track{display:flex;align-items:center;gap:1.7rem;width:max-content;animation:band 38s linear infinite}
+.band-track{display:flex;direction:ltr;align-items:center;gap:1.7rem;width:max-content;animation:band 38s linear infinite}
 .band.rev .band-track{animation-direction:reverse;animation-duration:46s}
 .band span{font-family:var(--sub);font-size:clamp(1rem,2.2vw,1.55rem);color:rgba(243,235,225,.42);white-space:nowrap}
 .band i{width:6px;height:6px;flex:none;background:var(--gold);opacity:.55;transform:rotate(45deg)}
