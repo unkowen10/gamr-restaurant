@@ -68,10 +68,10 @@ svg{display:block}
 .pin-stage[data-beat="0"] .cap0,.pin-stage[data-beat="1"] .cap1,.pin-stage[data-beat="2"] .cap2{opacity:1;transform:none}
 
 /* tagine */
-.tagine{width:min(62vmin,470px);margin-top:12vh;overflow:visible;
+.tagine{width:min(56vmin,430px);margin-top:24vh;overflow:visible;
   transform:scale(calc(.9 + var(--p,0)*.14)) translateY(calc(var(--p,0)*-1vh))}
 .tagine .lid{transform-box:fill-box;transform-origin:50% 100%;
-  transform:translateY(calc(var(--p,0)*-160px)) translateX(calc(var(--p,0)*86px)) rotate(calc(var(--p,0)*11deg));
+  transform:translateY(calc(var(--p,0)*-120px)) translateX(calc(var(--p,0)*80px)) rotate(calc(var(--p,0)*12deg));
   opacity:calc(1 - max(0,(var(--p,0) - .82))*5)}
 .tagine .glow{opacity:calc(.35 + var(--p,0)*.65);transform:scale(calc(.8 + var(--p,0)*.5));transform-origin:center;transform-box:fill-box}
 .tagine .steam .st{opacity:0;stroke-dasharray:6 14}
@@ -92,10 +92,10 @@ svg{display:block}
   transform:rotate(calc(var(--fr,0deg)*(1 - var(--p,0))))}
 .ing b{display:block;margin-top:.2rem;font-size:.8rem;color:var(--gold);font-weight:500;
   opacity:calc(1 - var(--p,0)*1.4)}
-.pot-mini{position:absolute;top:56%;left:50%;width:min(46vmin,380px);
-  transform:translate(-50%,-50%) scale(calc(.35 + var(--p,0)*.75));
-  opacity:calc(var(--p,0)*1.4 - .3)}
-.pot-mini .mini-glow{opacity:calc(max(0,var(--p,0) - .55)*2)}
+.pot-mini{position:absolute;top:54%;left:50%;width:min(52vmin,420px);
+  transform:translate(-50%,-50%) scale(calc(.3 + var(--p,0)*.85));
+  opacity:calc(var(--p,0)*1.6 - .4)}
+.pot-mini .mini-glow{opacity:calc(max(0,var(--p,0) - .5)*1.8)}
 
 /* ---------- story ---------- */
 .story .panel{position:relative;min-height:92vh;display:flex;align-items:center;padding:0 8vw;overflow:hidden}
@@ -148,8 +148,8 @@ svg{display:block}
 /* ---------- responsive ---------- */
 @media (max-width:760px){
   #nav nav a:not(.cta){display:none}
-  .stage-cap{top:11vh}
-  .tagine{width:88vmin;margin-top:14vh}
+  .stage-cap{top:8vh}
+  .tagine{width:78vmin;margin-top:22vh}
   .ing{top:60%}
   .pot-mini{top:60%}
   .panel p{max-width:100%}
