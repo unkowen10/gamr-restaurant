@@ -7,7 +7,7 @@
   --lat:"Optima","Palatino Linotype",Palatino,Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
 body{max-width:100%;background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;line-height:1.7}
@@ -84,7 +84,7 @@ svg{display:block}
 .tagine .inner-glow{opacity:calc(var(--p,0)*1.15)}
 
 /* ---------- ingredients ---------- */
-.orbit{position:absolute;inset:0}
+.orbit{position:absolute;inset:0;overflow:hidden}
 .ing{position:absolute;top:54%;left:50%;width:clamp(70px,12vmin,120px);text-align:center;
   transform:translate(-50%,-50%) translate(calc(var(--fx)*(1 - var(--p,0))),calc(var(--fy)*(1 - var(--p,0))))
     scale(calc(1.16 - var(--p,0)*1.02));
