@@ -63,10 +63,10 @@ svg{display:block}
   filter:blur(12px);animation:breathe 9s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.65}50%{opacity:1}}
 .hero-copy{position:relative;max-width:760px;padding:1.4rem 1rem}
-.hero-copy::before{content:"";position:absolute;inset:-8% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(11,8,6,.86),rgba(11,8,6,.55) 60%,transparent 92%)}
+.hero-copy::before{content:"";position:absolute;inset:-16% -24%;z-index:-1;background:radial-gradient(closest-side,rgba(11,8,6,.94),rgba(11,8,6,.72) 55%,rgba(11,8,6,.2) 78%,transparent 96%)}
 .wordmark{font-family:var(--disp);font-size:clamp(3.2rem,13vw,8.5rem);line-height:1;color:#fff;
   text-shadow:0 0 60px rgba(255,107,44,.45),0 0 140px rgba(255,107,44,.28);letter-spacing:-.02em}
-.tagline{margin:2.4rem auto 0;max-width:32ch;color:#e6d6c2;font-size:clamp(.98rem,2.4vw,1.12rem);text-shadow:0 2px 18px rgba(0,0,0,.9)}
+.tagline{margin:2.4rem auto 0;max-width:32ch;color:#e6d6c2;font-size:clamp(.98rem,2.4vw,1.12rem);text-shadow:0 2px 20px rgba(0,0,0,.98),0 0 40px rgba(0,0,0,.8)}
 .scroll-hint{margin-top:2.6rem;display:inline-flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--gold);opacity:.8}
 .scroll-hint span{font-size:.6rem}
 .scroll-hint svg{animation:hint 2.4s ease-in-out infinite}
