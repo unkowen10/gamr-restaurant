@@ -7,7 +7,7 @@
   --lat:"Optima","Palatino Linotype",Palatino,Georgia,serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;line-height:1.7}
@@ -46,9 +46,9 @@ svg{display:block}
   background:radial-gradient(ellipse at center,rgba(255,107,44,.28),rgba(255,107,44,.07) 55%,transparent 75%);
   animation:breathe 5s ease-in-out infinite}
 @keyframes breathe{50%{transform:translateX(-50%) scale(1.12);opacity:.8}}
-.hero h1{font-family:var(--disp);font-size:clamp(6rem,22vw,15rem);line-height:.9;color:var(--ink);
+.hero h1{font-family:var(--disp);font-size:clamp(5rem,19vw,13rem);line-height:1.25;color:var(--ink);padding-bottom:.06em;
   text-shadow:0 0 60px rgba(255,107,44,.35),0 0 140px rgba(255,107,44,.15)}
-.hero .latin{font-family:var(--lat);letter-spacing:.55em;font-size:clamp(.7rem,2vw,1rem);color:var(--gold);margin:.8rem 0 1.4rem}
+.hero .latin{font-family:var(--lat);letter-spacing:.55em;font-size:clamp(.7rem,2vw,1rem);color:var(--gold);margin:1.6rem 0 1.6rem}
 .hero .tag{font-size:clamp(1.05rem,2.6vw,1.5rem);color:var(--ink-dim);max-width:34ch}
 .hero .kicker{margin-bottom:1.6rem}
 .scroll-cue{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;
@@ -69,10 +69,10 @@ svg{display:block}
 .pin-stage[data-beat="0"] .cap0,.pin-stage[data-beat="1"] .cap1,.pin-stage[data-beat="2"] .cap2{opacity:1;transform:none}
 
 /* tagine */
-.tagine{width:min(56vmin,430px);margin-top:24vh;overflow:visible;
+.tagine{width:min(48vmin,370px);margin-top:30vh;overflow:visible;
   transform:scale(calc(.9 + var(--p,0)*.14)) translateY(calc(var(--p,0)*-1vh))}
 .tagine .lid{transform-box:fill-box;transform-origin:50% 100%;
-  transform:translateY(calc(var(--p,0)*-120px)) translateX(calc(var(--p,0)*80px)) rotate(calc(var(--p,0)*12deg));
+  transform:translateY(calc(var(--p,0)*-92px)) translateX(calc(var(--p,0)*66px)) rotate(calc(var(--p,0)*12deg));
   opacity:calc(1 - max(0,(var(--p,0) - .82))*5)}
 .tagine .glow{opacity:calc(.35 + var(--p,0)*.65);transform:scale(calc(.8 + var(--p,0)*.5));transform-origin:center;transform-box:fill-box}
 .tagine .steam .st{opacity:0;stroke-dasharray:6 14}
@@ -87,8 +87,8 @@ svg{display:block}
 .orbit{position:absolute;inset:0}
 .ing{position:absolute;top:54%;left:50%;width:clamp(70px,12vmin,120px);text-align:center;
   transform:translate(-50%,-50%) translate(calc(var(--fx)*(1 - var(--p,0))),calc(var(--fy)*(1 - var(--p,0))))
-    scale(calc(1.16 - var(--p,0)*.6));
-  opacity:calc(.3 + var(--p,0)*.7)}
+    scale(calc(1.16 - var(--p,0)*1.02));
+  opacity:calc(1 - var(--p,0)*1.25)}
 .ing svg{width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));
   transform:rotate(calc(var(--fr,0deg)*(1 - var(--p,0))))}
 .ing b{display:block;margin-top:.2rem;font-size:.8rem;color:var(--gold);font-weight:500;
@@ -150,7 +150,7 @@ svg{display:block}
 @media (max-width:760px){
   #nav nav a:not(.cta){display:none}
   .stage-cap{top:8vh}
-  .tagine{width:78vmin;margin-top:22vh}
+  .tagine{width:64vmin;margin-top:26vh}
   .ing{top:60%}
   .pot-mini{top:60%}
   .panel p{max-width:100%}
