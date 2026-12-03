@@ -21,6 +21,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{max-width:100%;background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;line-height:1.75}
+body::before{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.6) 100%)}
 ::selection{background:var(--ember);color:#fff}
@@ -203,3 +205,30 @@ footer .ar{font-family:var(--disp);font-size:1.5rem;color:rgba(232,176,75,.55)}
   html{scroll-behavior:auto}
   .reveal,.dish{opacity:1;transform:none}
 }
+
+/* ——— شغل مستوحى من المرجع: نبضة، وهج متحرك، شريط متحرك، حبيبات ——— */
+.hero-mesh{position:absolute;inset:-12%;z-index:0;pointer-events:none;filter:blur(12px);
+  background:
+    radial-gradient(36% 42% at 24% 26%,rgba(255,107,44,.22),transparent 62%),
+    radial-gradient(40% 38% at 76% 60%,rgba(255,170,70,.15),transparent 66%),
+    radial-gradient(52% 48% at 50% 92%,rgba(120,40,10,.28),transparent 72%);
+  background-size:200% 200%;animation:tide 24s ease-in-out infinite}
+@keyframes tide{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.badge{display:inline-flex;align-items:center;gap:.55rem;margin-bottom:1.4rem;padding:.42rem 1rem .42rem .85rem;
+  border:1px solid rgba(245,233,218,.16);border-radius:999px;background:rgba(20,14,10,.55);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#e8d8c4;font-size:.76rem;letter-spacing:.02em}
+.badge .dot{position:relative;width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.badge .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gold);animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{opacity:0;transform:scale(2.6)}}
+.tagline .acc{font-style:normal;color:var(--gold);text-shadow:0 2px 22px rgba(255,107,44,.35)}
+
+.band{position:relative;z-index:1;overflow:hidden;padding:1.05rem 0;border-block:1px solid rgba(245,233,218,.07);
+  background:linear-gradient(90deg,rgba(255,107,44,.07),transparent 38%,transparent 62%,rgba(255,107,44,.07))}
+.band-track{display:flex;align-items:center;gap:1.7rem;width:max-content;animation:band 38s linear infinite}
+.band.rev .band-track{animation-direction:reverse;animation-duration:46s}
+.band span{font-family:var(--sub);font-size:clamp(1rem,2.2vw,1.55rem);color:rgba(243,235,225,.42);white-space:nowrap}
+.band i{width:6px;height:6px;flex:none;background:var(--gold);opacity:.55;transform:rotate(45deg)}
+@keyframes band{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){.band{padding:.8rem 0}.band-track{gap:1.2rem}.badge{font-size:.7rem;margin-bottom:1.1rem}}
+@media(prefers-reduced-motion:reduce){.band-track,.hero-mesh{animation:none}}
